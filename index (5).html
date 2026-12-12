@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="white">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAREL — BECOME MORE | Official Store</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Space Grotesk for Luxury Streetwear Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       PAREL DESIGN TOKENS & 4-THEME ARCHITECTURE (WHITE, BLACK, PINK, DARK BLUE)
+       ========================================================================== */
+    :root,
+    [data-theme="white"] {
+      --bg-primary: #ffffff;
+      --bg-surface: #f4f4f5;
+      --bg-card: #ffffff;
+      --bg-subtle: #fafafa;
+      --text-primary: #0a0a0a;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --border-color: #e4e4e7;
+      --accent-bg: #0a0a0a;
+      --accent-text: #ffffff;
+      --accent-hover: #27272a;
+      --badge-bg: #f4f4f5;
+      --badge-text: #18181b;
+      --highlight: #18181b;
+      --welcome-bg: #0a0a0a;
+      --welcome-text: #ffffff;
+      --card-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.08);
+    }
+
+    [data-theme="black"] {
+      --bg-primary: #09090b;
+      --bg-surface: #18181b;
+      --bg-card: #121215;
+      --bg-subtle: #141417;
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --border-color: #27272a;
+      --accent-bg: #fafafa;
+      --accent-text: #09090b;
+      --accent-hover: #e4e4e7;
+      --badge-bg: #27272a;
+      --badge-text: #fafafa;
+      --highlight: #ffffff;
+      --welcome-bg: #fafafa;
+      --welcome-text: #09090b;
+      --card-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    [data-theme="pink"] {
+      --bg-primary: #121012;
+      --bg-surface: #1d191c;
+      --bg-card: #171417;
+      --bg-subtle: #262024;
+      --text-primary: #fafafa;
+      --text-secondary: #d4d4d8;
+      --text-muted: #a1a1aa;
+      --border-color: #3f2e38;
+      --accent-bg: #f43f5e;
+      --accent-text: #ffffff;
+      --accent-hover: #e11d48;
+      --badge-bg: #2e1d26;
+      --badge-text: #fda4af;
+      --highlight: #f43f5e;
+      --welcome-bg: #f43f5e;
+      --welcome-text: #ffffff;
+      --card-shadow: 0 12px 30px -10px rgba(244, 63, 94, 0.18);
+    }
+
+    [data-theme="darkblue"] {
+      --bg-primary: #0b1120;
+      --bg-surface: #1e293b;
+      --bg-card: #11192c;
+      --bg-subtle: #162036;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-bg: #38bdf8;
+      --accent-text: #090d16;
+      --accent-hover: #7dd3fc;
+      --badge-bg: #1e293b;
+      --badge-text: #38bdf8;
+      --highlight: #38bdf8;
+      --welcome-bg: #38bdf8;
+      --welcome-text: #0b1120;
+      --card-shadow: 0 14px 34px -10px rgba(2, 6, 23, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+    }
+
+    /* Custom Semantic Theme Helpers */
+    .t-bg-primary { background-color: var(--bg-primary); }
+    .t-bg-surface { background-color: var(--bg-surface); }
+    .t-bg-card { background-color: var(--bg-card); }
+    .t-bg-subtle { background-color: var(--bg-subtle); }
+    .t-text-primary { color: var(--text-primary); }
+    .t-text-secondary { color: var(--text-secondary); }
+    .t-text-muted { color: var(--text-muted); }
+    .t-border { border-color: var(--border-color); }
+    .t-accent-btn {
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+    }
+    .t-accent-btn:hover {
+      background-color: var(--accent-hover);
+    }
+    .t-badge {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+    }
+    .t-welcome-bar {
+      background-color: var(--welcome-bg);
+      color: var(--welcome-text);
+    }
+    .t-card-shadow {
+      box-shadow: var(--card-shadow);
+    }
+
+    /* Circular Swatch Active Ring */
+    .swatch-btn {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .swatch-btn {
+        width: 26px;
+        height: 26px;
+      }
+    }
+    .swatch-btn.active {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 2px;
+      transform: scale(1.08);
+    }
+
+    /* Graphic Print Pill Selector */
+    .star-pill {
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+    }
+    .star-pill:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+    .star-pill.active {
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: var(--accent-bg);
+      font-weight: 800;
+    }
+
+    /* Size Pill Active State */
+    .size-pill {
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      background-color: transparent;
+    }
+    .size-pill:hover {
+      border-color: var(--text-primary);
+    }
+    .size-pill.active {
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: var(--accent-bg);
+      font-weight: 700;
+    }
+
+    /* Product Image Staging */
+    .product-img-frame {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* Subtle Marquee Animation */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-black selection:text-white">
+
+  <!-- ========================================================================
+       1. COMPACT TOP ANNOUNCEMENT BAR
+       ======================================================================== -->
+  <div class="t-welcome-bar py-2 px-3 text-center text-[11px] sm:text-xs font-semibold tracking-wider relative z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5">
+      <span>WELCOME TO PAREL — <strong>YOU ARE PART OF THE PAREL FAMILY</strong></span>
+      <span class="opacity-50">•</span>
+      <span class="font-extrabold tracking-widest uppercase">NATIONWIDE DELIVERY</span>
+      <a href="#catalog" class="hidden sm:inline underline underline-offset-4 font-bold hover:opacity-80 ml-1">
+        SHOP NOW →
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. CLEAN STICKY HEADER (DE-CLUTTERED ON MOBILE)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 t-bg-primary/95 backdrop-blur-md border-b t-border">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+
+        <!-- Brand Logo + Slogan -->
+        <a href="#" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-black border t-border flex items-center justify-center shadow-sm group-hover:scale-105">
+            <img
+              src="images/parel-logo.png"
+              alt="PAREL Circular Emblem Logo"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/100x100/000000/FFFFFF?text=P'"
+            />
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-lg sm:text-2xl tracking-[0.2em] leading-none">PAREL</span>
+            <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.26em] t-text-secondary mt-0.5 sm:mt-1">BECOME MORE</span>
+          </div>
+        </a>
+
+        <!-- Desktop Category Navigation -->
+        <nav class="hidden md:flex items-center gap-2 p-1 rounded-full t-bg-surface border t-border" aria-label="Collection Categories">
+          <button
+            onclick="setCategory('all')"
+            id="nav-cat-all"
+            class="cat-tab px-5 py-2 rounded-full text-xs font-bold tracking-widest uppercase transition-all t-accent-btn"
+          >
+            Shop All
+          </button>
+          <button
+            onclick="setCategory('male')"
+            id="nav-cat-male"
+            class="cat-tab px-5 py-2 rounded-full text-xs font-bold tracking-widest uppercase transition-all t-text-secondary hover:t-text-primary"
+          >
+            Male
+          </button>
+          <button
+            onclick="setCategory('female')"
+            id="nav-cat-female"
+            class="cat-tab px-5 py-2 rounded-full text-xs font-bold tracking-widest uppercase transition-all t-text-secondary hover:t-text-primary"
+          >
+            Female
+          </button>
+        </nav>
+
+        <!-- Right Controls: Compact 4-Theme Switcher, Account & Cart -->
+        <div class="flex items-center gap-1.5 sm:gap-3">
+
+          <!-- 4-Mode Theme Switcher (Compact on Mobile) -->
+          <div class="flex items-center gap-1 sm:gap-1.5 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full t-bg-surface border t-border" title="Switch Website Theme">
+            <span class="hidden xl:inline text-[10px] font-bold uppercase tracking-wider t-text-muted mr-1">Theme</span>
+            <button
+              onclick="setTheme('white')"
+              data-theme-btn="white"
+              aria-label="White Theme"
+              title="White Theme"
+              class="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full bg-white border border-zinc-400 hover:scale-110 ring-offset-1"
+            ></button>
+            <button
+              onclick="setTheme('black')"
+              data-theme-btn="black"
+              aria-label="Black Theme"
+              title="Black Theme"
+              class="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full bg-zinc-950 border border-zinc-600 hover:scale-110 ring-offset-1"
+            ></button>
+            <button
+              onclick="setTheme('pink')"
+              data-theme-btn="pink"
+              aria-label="Crimson Rose Theme"
+              title="Crimson Rose Theme"
+              class="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full bg-rose-500 border border-rose-700 hover:scale-110 ring-offset-1"
+            ></button>
+            <button
+              onclick="setTheme('darkblue')"
+              data-theme-btn="darkblue"
+              aria-label="Dark Blue Theme"
+              title="Dark Blue Theme"
+              class="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full bg-slate-900 border border-sky-400 hover:scale-110 ring-offset-1"
+            ></button>
+          </div>
+
+          <!-- Account / Login Button -->
+          <button
+            onclick="openAuthModal()"
+            id="account-header-btn"
+            aria-label="Account"
+            class="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-full border t-border t-bg-surface text-xs font-bold tracking-wider uppercase hover:opacity-85"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+            <span id="account-btn-label" class="hidden sm:inline">Log In</span>
+          </button>
+
+          <!-- Review PAREL Cart Trigger -->
+          <button
+            onclick="toggleCartDrawer(true)"
+            aria-label="Review PAREL Cart"
+            class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2 rounded-full t-accent-btn text-xs font-extrabold tracking-wider uppercase shadow-sm"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+            </svg>
+            <span class="hidden lg:inline">Review PAREL Cart</span>
+            <span
+              id="header-cart-count"
+              class="px-1.5 py-0.5 text-[10px] sm:text-[11px] font-black rounded-full bg-white text-black border border-black/10 leading-none"
+            >0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Category Filter Bar -->
+      <div class="flex md:hidden items-center justify-center gap-2 pb-2.5">
+        <button
+          onclick="setCategory('all')"
+          id="mob-cat-all"
+          class="flex-1 py-1.5 rounded-full text-[11px] font-extrabold tracking-widest uppercase t-accent-btn"
+        >
+          Shop All
+        </button>
+        <button
+          onclick="setCategory('male')"
+          id="mob-cat-male"
+          class="flex-1 py-1.5 rounded-full text-[11px] font-extrabold tracking-widest uppercase t-bg-surface t-text-secondary border t-border"
+        >
+          Male
+        </button>
+        <button
+          onclick="setCategory('female')"
+          id="mob-cat-female"
+          class="flex-1 py-1.5 rounded-full text-[11px] font-extrabold tracking-widest uppercase t-bg-surface t-text-secondary border t-border"
+        >
+          Female
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       3. HERO SECTION & EDITORIAL CAMPAIGN LOOKBOOK (RESPONSIVE ON MOBILE)
+       ======================================================================== -->
+  <section class="relative overflow-hidden border-b t-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+        <!-- Left Editorial Copy & Brand Statement Card -->
+        <div class="lg:col-span-6 space-y-5 sm:space-y-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full t-bg-surface border t-border">
+              <img
+                src="images/parel-logo.png"
+                alt="PAREL Icon"
+                class="w-5 h-5 rounded-full object-cover"
+                onerror="this.src='https://placehold.co/60x60/000000/FFFFFF?text=P'"
+              />
+              <span class="text-[11px] font-extrabold tracking-[0.2em] uppercase">EST. 2026 • BECOME MORE</span>
+            </div>
+
+            <div class="inline-flex items-center px-3.5 py-1.5 rounded-none t-accent-btn border t-border">
+              <span class="text-[11px] font-black tracking-[0.18em] uppercase">NATIONWIDE DELIVERY</span>
+            </div>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[0.98]">
+            BECOME MORE.<br />
+            <span class="t-text-secondary">DEFINE YOUR ERA.</span>
+          </h1>
+
+          <!-- Brand Family & Delivery Card -->
+          <div class="p-4 sm:p-6 rounded-2xl t-bg-surface border t-border space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>YOU ARE PART OF THE PAREL FAMILY</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-md t-badge text-[10px]">NATIONWIDE DELIVERY</span>
+            </div>
+            <p class="text-xs sm:text-base t-text-secondary leading-relaxed">
+              Welcome to the official PAREL storefront. Built for <strong>YOUR</strong> daily rotation with fast <strong>NATIONWIDE DELIVERY</strong> across South Africa. Select <strong>YOUR</strong> pieces, customize <strong>YOUR</strong> crochet colours, and order directly on WhatsApp.
+            </p>
+          </div>
+
+          <!-- Primary Hero CTAs -->
+          <div class="flex items-center gap-2.5 sm:gap-4 pt-1">
+            <a
+              href="#catalog"
+              class="flex-1 sm:flex-initial text-center px-5 sm:px-7 py-3.5 sm:py-4 rounded-full t-accent-btn text-xs sm:text-sm font-extrabold tracking-widest uppercase shadow-lg hover:scale-[1.02]"
+            >
+              Shop Collection →
+            </a>
+            <button
+              onclick="toggleCartDrawer(true)"
+              class="flex-1 sm:flex-initial px-4 sm:px-6 py-3.5 sm:py-4 rounded-full border t-border t-bg-card text-xs sm:text-sm font-extrabold tracking-widest uppercase hover:opacity-80"
+            >
+              Review Cart
+            </button>
+          </div>
+
+          <!-- Quick Trust Highlights -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-4 border-t t-border text-[11px] sm:text-xs">
+            <div>
+              <p class="font-extrabold uppercase tracking-wider">Nationwide</p>
+              <p class="t-text-muted mt-0.5">To YOUR door</p>
+            </div>
+            <div>
+              <p class="font-extrabold uppercase tracking-wider">Sizes XS–XXL</p>
+              <p class="t-text-muted mt-0.5">Custom crochet</p>
+            </div>
+            <div>
+              <p class="font-extrabold uppercase tracking-wider">WhatsApp Order</p>
+              <p class="t-text-muted mt-0.5">Direct service</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Campaign Lookbook Collage (Clean 2-Column Mobile Stack, Asymmetric Desktop) -->
+        <div class="lg:col-span-6">
+          <div class="grid grid-cols-2 sm:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+            <!-- Model Photo 1 -->
+            <div class="col-span-1 sm:col-span-7 relative rounded-2xl overflow-hidden border t-border t-card-shadow group aspect-[3/4]">
+              <img
+                src="images/model-1.jpg"
+                alt="PAREL Family Unisex Streetwear Lookbook 1"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                onerror="this.src='https://placehold.co/600x800/18181B/FFFFFF?text=PAREL+CAMPAIGN'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 text-white">
+                <span class="inline-block px-2 py-0.5 rounded bg-black/75 border border-white/20 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-widest mb-1">
+                  UNISEX EDIT
+                </span>
+                <p class="text-xs sm:text-sm font-extrabold tracking-tight leading-snug">Stallion Tees &amp; Beanies</p>
+                <a href="#catalog" class="inline-block mt-0.5 text-[11px] sm:text-xs font-extrabold underline underline-offset-4 hover:text-zinc-200">
+                  Shop Drop →
+                </a>
+              </div>
+            </div>
+
+            <!-- Model Photo 2 + Logo Badge Stack -->
+            <div class="col-span-1 sm:col-span-5 flex flex-col gap-3 sm:gap-4">
+              <div class="relative flex-1 rounded-2xl overflow-hidden border t-border t-card-shadow group aspect-[3/4] sm:aspect-auto sm:min-h-[240px]">
+                <img
+                  src="images/model-2.jpg"
+                  alt="PAREL Family Streetwear Lookbook 2"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  onerror="this.src='https://placehold.co/500x700/09090B/FFFFFF?text=BECOME+MORE'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+                <div class="absolute bottom-3 left-3 right-3 sm:bottom-3.5 sm:left-3.5 sm:right-3.5 text-white">
+                  <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">PAREL Family</p>
+                  <p class="text-[10px] sm:text-[11px] text-zinc-200 leading-tight">Built for Every Silhouette</p>
+                </div>
+              </div>
+
+              <!-- Emblem Slogan Box (Hidden on ultra-narrow mobile to keep lookbook clean, visible on sm+) -->
+              <div class="hidden sm:flex p-4 rounded-2xl t-bg-surface border t-border items-center gap-3">
+                <img
+                  src="images/parel-logo.png"
+                  alt="PAREL Crest"
+                  class="w-11 h-11 rounded-full object-cover border t-border shrink-0"
+                  onerror="this.src='https://placehold.co/80x80/000000/FFFFFF?text=P'"
+                />
+                <div>
+                  <p class="font-display font-extrabold text-sm tracking-wider">BECOME MORE</p>
+                  <p class="text-[11px] t-text-secondary leading-tight mt-0.5">
+                    Engineered for <strong>YOUR</strong> daily rotation.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. RUNNING BRAND RIBBON
+       ======================================================================== -->
+  <div class="border-b t-border t-bg-surface py-2.5 sm:py-3 overflow-hidden select-none">
+    <div class="animate-marquee flex items-center gap-6 sm:gap-8 text-[11px] sm:text-xs font-extrabold tracking-[0.22em] uppercase">
+      <span>NATIONWIDE DELIVERY</span>
+      <span>•</span>
+      <span>BECOME MORE</span>
+      <span>•</span>
+      <span>YOU ARE PART OF THE PAREL FAMILY</span>
+      <span>•</span>
+      <span>WHATSAPP ORDERING</span>
+      <span>•</span>
+      <span>SIZES XS TO XXL</span>
+      <span>•</span>
+      <span>NATIONWIDE DELIVERY</span>
+      <span>•</span>
+      <span>BECOME MORE</span>
+      <span>•</span>
+      <span>YOU ARE PART OF THE PAREL FAMILY</span>
+      <span>•</span>
+      <span>WHATSAPP ORDERING</span>
+      <span>•</span>
+      <span>SIZES XS TO XXL</span>
+      <span>•</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       5. PRODUCT CATALOG SECTION (2-COLUMN ON MOBILE, 3 ON TABLET, 4 ON DESKTOP)
+       ======================================================================== -->
+  <main id="catalog" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-10 sm:py-20">
+
+    <!-- Catalog Header & Interactive Filter Controls -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-7 sm:mb-10">
+      <div>
+        <span class="text-[11px] sm:text-xs font-extrabold tracking-[0.22em] uppercase t-text-muted">CURATED FOR YOUR WARDROBE</span>
+        <h2 class="font-display text-2xl sm:text-5xl font-extrabold tracking-tight mt-1">
+          THE PAREL COLLECTION
+        </h2>
+        <p id="catalog-subtitle" class="text-xs sm:text-sm t-text-secondary mt-1.5">
+          Showing all 9 signature pieces — select <strong>YOUR</strong> colourway and size (XS–XXL) below.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button
+          onclick="setCategory('all')"
+          id="filter-btn-all"
+          class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-extrabold tracking-widest uppercase t-accent-btn"
+        >
+          Shop All (9)
+        </button>
+        <button
+          onclick="setCategory('male')"
+          id="filter-btn-male"
+          class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-extrabold tracking-widest uppercase t-bg-surface t-text-secondary border t-border hover:opacity-80"
+        >
+          Male (7)
+        </button>
+        <button
+          onclick="setCategory('female')"
+          id="filter-btn-female"
+          class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-extrabold tracking-widest uppercase t-bg-surface t-text-secondary border t-border hover:opacity-80"
+        >
+          Female (9)
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Grid: 2 products side-by-side on phones (grid-cols-2), 3 on lg, 4 on xl -->
+    <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 lg:gap-7">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <!-- Checkout Push Banner Below Catalog -->
+    <div class="mt-12 sm:mt-16 rounded-2xl sm:rounded-3xl t-bg-surface border t-border p-5 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-6 t-card-shadow">
+      <div class="flex items-center gap-4 sm:gap-5 text-center sm:text-left flex-col sm:flex-row">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden bg-black border t-border shrink-0">
+          <img
+            src="images/parel-logo.png"
+            alt="PAREL Family"
+            class="w-full h-full object-cover"
+            onerror="this.src='https://placehold.co/100x100/000000/FFFFFF?text=P'"
+          />
+        </div>
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full t-badge text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest mb-2">
+            YOU ARE PART OF THE PAREL FAMILY • NATIONWIDE DELIVERY
+          </span>
+          <h3 class="font-display text-xl sm:text-3xl font-extrabold tracking-tight">
+            Ready to Make These Pieces YOURS?
+          </h3>
+          <p class="text-xs sm:text-sm t-text-secondary mt-1 max-w-xl">
+            Open <strong>YOUR</strong> PAREL Cart and send <strong>YOUR</strong> order straight to WhatsApp for fast <strong>NATIONWIDE DELIVERY</strong> confirmation.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 shrink-0 w-full sm:w-auto">
+        <button
+          onclick="toggleCartDrawer(true)"
+          class="w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-full t-accent-btn text-xs sm:text-sm font-extrabold tracking-widest uppercase shadow-md hover:scale-[1.02]"
+        >
+          Review PAREL Cart (<span id="banner-cart-count">0</span>) →
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       6. FOOTER WITH OFFICIAL WHATSAPP, EMAIL, LOGO & SLOGAN
+       ======================================================================== -->
+  <footer class="border-t t-border t-bg-surface mt-8 sm:mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 pb-10 border-b t-border">
+
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <img
+              src="images/parel-logo.png"
+              alt="PAREL Logo"
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover bg-black border t-border"
+              onerror="this.src='https://placehold.co/100x100/000000/FFFFFF?text=P'"
+            />
+            <div>
+              <h4 class="font-display text-xl sm:text-2xl font-extrabold tracking-[0.22em]">PAREL</h4>
+              <p class="text-xs font-extrabold tracking-[0.26em] t-text-secondary">BECOME MORE</p>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm t-text-secondary leading-relaxed max-w-md">
+            <strong>YOU ARE PART OF THE PAREL FAMILY.</strong> Architectural streetwear engineered in sizes XS–XXL with custom Crochet Culture collaborations and fast <strong>NATIONWIDE DELIVERY</strong> across South Africa.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="px-3 py-1.5 rounded-none t-accent-btn text-[11px] font-black uppercase tracking-widest">
+              NATIONWIDE DELIVERY
+            </span>
+            <span class="px-3 py-1.5 rounded-none t-bg-card border t-border text-[11px] font-extrabold uppercase tracking-widest">
+              SIZES XS – XXL
+            </span>
+          </div>
+        </div>
+
+        <!-- Quick Collection Links -->
+        <div class="md:col-span-3 space-y-3">
+          <h5 class="text-xs font-extrabold uppercase tracking-[0.2em]">Collections &amp; Delivery</h5>
+          <ul class="space-y-2 text-xs sm:text-sm t-text-secondary">
+            <li><a href="#catalog" onclick="setCategory('all')" class="hover:underline font-semibold">Shop All Pieces (9)</a></li>
+            <li><a href="#catalog" onclick="setCategory('male')" class="hover:underline font-semibold">Male Collection (7)</a></li>
+            <li><a href="#catalog" onclick="setCategory('female')" class="hover:underline font-semibold">Female Collection (9)</a></li>
+            <li class="pt-1 font-extrabold t-text-primary text-xs uppercase tracking-wider">Nationwide Delivery Available</li>
+          </ul>
+        </div>
+
+        <!-- Direct Orders & Official Inquiries -->
+        <div class="md:col-span-4 space-y-3">
+          <h5 class="text-xs font-extrabold uppercase tracking-[0.2em]">Orders, Partnerships &amp; Enquiries</h5>
+          <div class="space-y-2.5 text-sm">
+            <a
+              href="https://wa.me/27833600965?text=Hi%20PAREL%2C%20I%27d%20like%20to%20place%20an%20order."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 p-3 rounded-2xl t-bg-card border t-border hover:opacity-85"
+            >
+              <span class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">WA</span>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider t-text-muted">WhatsApp Ordering</p>
+                <p class="font-extrabold">083 360 0965</p>
+              </div>
+            </a>
+
+            <div class="p-3.5 rounded-2xl t-bg-card border t-border space-y-2.5">
+              <a
+                href="mailto:parelapparel26@gmail.com?subject=PAREL%20Enquiry"
+                class="flex items-center gap-3 hover:opacity-85"
+              >
+                <span class="w-9 h-9 rounded-full t-accent-btn flex items-center justify-center font-bold shrink-0">@</span>
+                <div class="min-w-0">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider t-text-muted">
+                    Business Enquiries • Suggestions • Modelling • Investments &amp; Partnerships
+                  </p>
+                  <p class="font-extrabold text-xs sm:text-sm break-all">parelapparel26@gmail.com</p>
+                </div>
+              </a>
+
+              <!-- Quick-Select Inquiry Topic Links -->
+              <div class="flex flex-wrap gap-1.5 pt-1 border-t t-border">
+                <a
+                  href="mailto:parelapparel26@gmail.com?subject=PAREL%20Business%20Enquiry"
+                  class="px-2.5 py-1 rounded-md t-bg-surface border t-border text-[10px] font-bold uppercase tracking-wider hover:opacity-80"
+                >Business</a>
+                <a
+                  href="mailto:parelapparel26@gmail.com?subject=PAREL%20Suggestion"
+                  class="px-2.5 py-1 rounded-md t-bg-surface border t-border text-[10px] font-bold uppercase tracking-wider hover:opacity-80"
+                >Suggestions</a>
+                <a
+                  href="mailto:parelapparel26@gmail.com?subject=PAREL%20Modelling%20Request"
+                  class="px-2.5 py-1 rounded-md t-bg-surface border t-border text-[10px] font-bold uppercase tracking-wider hover:opacity-80"
+                >Modelling</a>
+                <a
+                  href="mailto:parelapparel26@gmail.com?subject=PAREL%20Investments%20%26%20Partnerships"
+                  class="px-2.5 py-1 rounded-md t-bg-surface border t-border text-[10px] font-bold uppercase tracking-wider hover:opacity-80"
+                >Investments &amp; Partnerships</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs t-text-muted">
+        <p>© 2026 PAREL. All Rights Reserved. <strong>BECOME MORE.</strong></p>
+        <p class="font-bold tracking-wider uppercase">YOU ARE PART OF THE PAREL FAMILY</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       7. SLIDE-OVER CART DRAWER ("REVIEW PAREL CART")
+       ======================================================================== -->
+  <div id="cart-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden"></div>
+
+  <aside
+    id="cart-drawer"
+    aria-label="Review PAREL Cart"
+    class="fixed top-0 right-0 h-full w-full max-w-md t-bg-primary border-l t-border z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl"
+  >
+    <!-- Drawer Header -->
+    <div class="p-4 sm:p-6 border-b t-border flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img
+          src="images/parel-logo.png"
+          alt="PAREL"
+          class="w-9 h-9 rounded-full object-cover bg-black border t-border"
+          onerror="this.src='https://placehold.co/60x60/000000/FFFFFF?text=P'"
+        />
+        <div>
+          <h3 class="font-display font-extrabold text-base sm:text-lg tracking-wider uppercase">REVIEW PAREL CART</h3>
+          <p class="text-[11px] font-bold t-text-secondary">YOU ARE PART OF THE PAREL FAMILY</p>
+        </div>
+      </div>
+      <button
+        onclick="toggleCartDrawer(false)"
+        aria-label="Close Cart"
+        class="w-9 h-9 rounded-full t-bg-surface border t-border flex items-center justify-center font-bold hover:opacity-75"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Cart Status Strip -->
+    <div class="px-4 sm:px-5 py-2.5 t-welcome-bar text-xs font-bold flex items-center justify-between gap-2">
+      <span>NATIONWIDE DELIVERY AVAILABLE</span>
+      <span id="drawer-item-pill" class="px-2 py-0.5 rounded-full bg-white text-black font-extrabold text-[11px]">0 items</span>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5">
+      <!-- Cart items injected via JS -->
+    </div>
+
+    <!-- Cart Footer & WhatsApp Checkout -->
+    <div class="p-4 sm:p-6 border-t t-border t-bg-surface space-y-3.5">
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs t-text-secondary">
+          <span>Delivery</span>
+          <span class="font-extrabold uppercase tracking-wider t-text-primary">Nationwide</span>
+        </div>
+        <div class="flex items-center justify-between text-base sm:text-lg font-extrabold pt-1 border-t t-border">
+          <span>Total</span>
+          <span id="cart-subtotal">R0.00</span>
+        </div>
+      </div>
+
+      <button
+        onclick="checkoutViaWhatsApp()"
+        id="whatsapp-checkout-btn"
+        class="w-full py-3.5 sm:py-4 px-5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm tracking-widest uppercase shadow-lg flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        <span>Order on WhatsApp</span>
+        <span>→</span>
+      </button>
+
+      <button
+        onclick="copyOrderSummary()"
+        id="copy-order-btn"
+        class="w-full py-2.5 px-4 rounded-full border t-border t-bg-card text-[11px] font-bold tracking-wider uppercase hover:opacity-80"
+      >
+        Copy Order Summary
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       8. LOG IN / SIGN UP MODAL ("JOIN THE PAREL FAMILY")
+       ======================================================================== -->
+  <div id="auth-modal" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl t-bg-primary border t-border p-6 sm:p-8 shadow-2xl relative">
+      <button
+        onclick="closeAuthModal()"
+        aria-label="Close Account Modal"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full t-bg-surface border t-border flex items-center justify-center font-bold hover:opacity-75"
+      >
+        ✕
+      </button>
+
+      <div class="text-center space-y-2 mb-6">
+        <img
+          src="images/parel-logo.png"
+          alt="PAREL Emblem"
+          class="w-14 h-14 rounded-full object-cover mx-auto bg-black border t-border"
+          onerror="this.src='https://placehold.co/100x100/000000/FFFFFF?text=P'"
+        />
+        <p class="text-[11px] font-extrabold tracking-[0.25em] uppercase t-text-muted">BECOME MORE</p>
+        <h3 id="auth-modal-title" class="font-display text-2xl font-extrabold">
+          YOU ARE PART OF THE PAREL FAMILY
+        </h3>
+        <p id="auth-modal-sub" class="text-xs t-text-secondary">
+          Sign in or create <strong>YOUR</strong> PAREL account to attach <strong>YOUR</strong> name at WhatsApp checkout.
+        </p>
+      </div>
+
+      <!-- Signed-in View (Shown when logged in) -->
+      <div id="auth-logged-in-view" class="hidden space-y-4 text-center">
+        <div class="p-4 rounded-2xl t-bg-surface border t-border">
+          <p class="text-xs uppercase tracking-wider t-text-muted font-bold">Signed In As</p>
+          <p id="logged-in-name" class="text-lg font-extrabold mt-1"></p>
+          <p id="logged-in-email" class="text-xs t-text-secondary"></p>
+        </div>
+        <button
+          onclick="logoutUser()"
+          class="w-full py-3.5 rounded-full border t-border t-bg-surface text-xs font-extrabold uppercase tracking-widest hover:opacity-80"
+        >
+          Log Out
+        </button>
+      </div>
+
+      <!-- Login / Sign Up Form View -->
+      <div id="auth-form-view">
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-full t-bg-surface border t-border mb-5">
+          <button
+            type="button"
+            onclick="switchAuthTab('login')"
+            id="tab-login"
+            class="py-2 rounded-full text-xs font-extrabold uppercase tracking-wider t-accent-btn"
+          >
+            Log In
+          </button>
+          <button
+            type="button"
+            onclick="switchAuthTab('signup')"
+            id="tab-signup"
+            class="py-2 rounded-full text-xs font-extrabold uppercase tracking-wider t-text-secondary"
+          >
+            Sign Up
+          </button>
+        </div>
+
+        <form onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+          <div id="signup-name-group" class="hidden">
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">YOUR Full Name</label>
+            <input
+              type="text"
+              id="auth-name-input"
+              placeholder="e.g. Elijah Chi"
+              class="w-full px-4 py-3 rounded-xl t-bg-surface border t-border text-sm focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">YOUR Email</label>
+            <input
+              type="email"
+              id="auth-email-input"
+              required
+              placeholder="you@example.com"
+              class="w-full px-4 py-3 rounded-xl t-bg-surface border t-border text-sm focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Password</label>
+            <input
+              type="password"
+              id="auth-pass-input"
+              required
+              placeholder="••••••••"
+              class="w-full px-4 py-3 rounded-xl t-bg-surface border t-border text-sm focus:outline-none"
+            />
+          </div>
+
+          <button
+            type="submit"
+            id="auth-submit-btn"
+            class="w-full py-4 rounded-full t-accent-btn text-xs font-extrabold uppercase tracking-widest mt-2 shadow-md"
+          >
+            Enter YOUR PAREL Account →
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       9. TOAST NOTIFICATION BANNER
+       ======================================================================== -->
+  <div
+    id="toast-box"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-5 sm:right-5 z-50 sm:max-w-sm transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <div class="p-3.5 sm:p-4 rounded-2xl t-welcome-bar shadow-2xl border border-white/15 flex items-center gap-3">
+      <div class="flex-1 text-xs font-bold leading-snug" id="toast-message">
+        Added to cart.
+      </div>
+      <button
+        onclick="toggleCartDrawer(true)"
+        class="px-3 py-1.5 rounded-full bg-white text-black text-[11px] font-extrabold uppercase tracking-wider shrink-0 pointer-events-auto"
+      >
+        Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       10. APPLICATION LOGIC (2-COLUMN MOBILE CARDS + CLEAN SHORT WHATSAPP MESSAGE)
+       ======================================================================== -->
+  <script>
+    // =========================================================================
+    // PRODUCT CATALOG (ITEMS 1 TO 9 IN STRICT ORDER)
+    // =========================================================================
+    const PRODUCTS = [
+      {
+        id: 1,
+        number: "01",
+        name: "PAREL x Crochet Culture Tote Bag",
+        price: 199.99,
+        male: true,
+        female: true,
+        defaultImage: "images/tote-bag.jpg",
+        badge: "CUSTOM COLOUR",
+        colorMode: "custom-only",
+        colorNote: "Request YOUR own colour",
+        allowCustomColorInput: true,
+        customPlaceholder: "Custom colour...",
+        variants: [
+          { name: "Black (or Custom)", hex: "#111111", image: "images/tote-bag.jpg" }
+        ]
+      },
+      {
+        id: 2,
+        number: "02",
+        name: "PAREL Camo Tee",
+        price: 269.99,
+        male: true,
+        female: true,
+        defaultImage: "images/camo-black.jpg",
+        badge: "ESSENTIAL",
+        colorMode: "swatches",
+        colorNote: "Black & White",
+        allowCustomColorInput: false,
+        variants: [
+          { name: "Black", hex: "#111111", image: "images/camo-black.jpg" },
+          { name: "White", hex: "#FFFFFF", image: "images/camo-white.jpg" }
+        ]
+      },
+      {
+        id: 3,
+        number: "03",
+        name: "PAREL Denim Jacket",
+        price: 369.99,
+        male: true,
+        female: true,
+        defaultImage: "images/denim-jacket.jpg",
+        badge: "LIMITED",
+        colorMode: "single",
+        colorNote: "Limited pieces left",
+        allowCustomColorInput: false,
+        variants: [
+          { name: "Charcoal Denim", hex: "#374151", image: "images/denim-jacket.jpg" }
+        ]
+      },
+      {
+        id: 4,
+        number: "04",
+        name: "PAREL Sweat Jorts",
+        price: 329.99,
+        male: true,
+        female: true,
+        defaultImage: "images/jorts-black.jpg",
+        badge: "HEAVYWEIGHT",
+        colorMode: "swatches",
+        colorNote: "Black & Grey",
+        allowCustomColorInput: false,
+        variants: [
+          { name: "Black", hex: "#111111", image: "images/jorts-black.jpg" },
+          { name: "Grey", hex: "#9CA3AF", image: "images/jorts-grey.jpg" }
+        ]
+      },
+      {
+        id: 5,
+        number: "05",
+        name: "PAREL Crop Top",
+        price: 199.99,
+        male: false,
+        female: true,
+        defaultImage: "images/crop-black.jpg",
+        badge: "STALLION",
+        colorMode: "swatches",
+        colorNote: "Black & White",
+        allowCustomColorInput: false,
+        variants: [
+          { name: "Black", hex: "#111111", image: "images/crop-black.jpg" },
+          { name: "White", hex: "#FFFFFF", image: "images/crop-white.png" }
+        ]
+      },
+      {
+        id: 6,
+        number: "06",
+        name: "PAREL Stallion Tee",
+        price: 219.99,
+        male: true,
+        female: true,
+        defaultImage: "images/stallion-black.jpg",
+        badge: "SIGNATURE",
+        colorMode: "swatches",
+        colorNote: "Black & White",
+        allowCustomColorInput: false,
+        variants: [
+          { name: "Black", hex: "#111111", image: "images/stallion-black.jpg" },
+          { name: "White", hex: "#FFFFFF", image: "images/stallion-white.jpg" }
+        ]
+      },
+      {
+        id: 7,
+        number: "07",
+        name: "PAREL Zip-Up Jacket",
+        price: 399.99,
+        male: false,
+        female: true,
+        defaultImage: "images/zip-jacket.webp",
+        badge: "TRACK EDITION",
+        colorMode: "single",
+        colorNote: "Single colourway",
+        allowCustomColorInput: false,
+        variants: [
+          { name: "Black / White Piping", hex: "#111111", image: "images/zip-jacket.webp" }
+        ]
+      },
+      {
+        id: 8,
+        number: "08",
+        name: "PAREL x Crochet Culture Beanie",
+        price: 99.00,
+        male: true,
+        female: true,
+        defaultImage: "images/beanie-black.jpg",
+        badge: "CUSTOM OPEN",
+        colorMode: "black-plus-request",
+        colorNote: "Request another colour",
+        allowCustomColorInput: true,
+        customPlaceholder: "Request colour...",
+        variants: [
+          { name: "Black", hex: "#111111", image: "images/beanie-black.jpg" }
+        ]
+      },
+      {
+        id: 9,
+        number: "09",
+        name: "PAREL ASTRA Tee",
+        price: 269.99,
+        male: true,
+        female: true,
+        defaultImage: "images/astra-black-white-star.png",
+        badge: "NEW DROP",
+        colorMode: "tee-plus-star",
+        colorNote: "Tee & Star colour",
+        allowCustomColorInput: false,
+        teeColors: [
+          {
+            name: "Black",
+            hex: "#111111",
+            stars: [
+              { label: "White Star", hex: "#F4F4F5", image: "images/astra-black-white-star.png" },
+              { label: "Red Star", hex: "#DC2626", image: "images/astra-black-red-star.jpg" }
+            ]
+          },
+          {
+            name: "White",
+            hex: "#FFFFFF",
+            stars: [
+              { label: "Black Star", hex: "#111111", image: "images/astra-white-black-star.png" },
+              { label: "Red Star", hex: "#DC2626", image: "images/astra-white-red-star.png" }
+            ]
+          }
+        ],
+        variants: [
+          { name: "Black Tee (White Star)", hex: "#111111", image: "images/astra-black-white-star.png" }
+        ]
+      }
+    ];
+
+    const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let currentCategory = "all";
+    let selectedVariants = {};
+    let selectedStarIdx = {};
+    let selectedSizes = {};
+    let customColorNotes = {};
+    let cart = [];
+    let currentUser = null;
+    let authMode = "login";
+    let toastTimer = null;
+
+    PRODUCTS.forEach(p => {
+      selectedVariants[p.id] = 0;
+      selectedStarIdx[p.id] = 0;
+      selectedSizes[p.id] = "M";
+      customColorNotes[p.id] = "";
+    });
+
+    // =========================================================================
+    // THEME SWITCHER (WHITE, BLACK, PINK, DARK BLUE)
+    // =========================================================================
+    function setTheme(themeName) {
+      document.documentElement.setAttribute("data-theme", themeName);
+      try {
+        localStorage.setItem("parel_theme", themeName);
+      } catch (e) {}
+
+      document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+        if (btn.getAttribute("data-theme-btn") === themeName) {
+          btn.classList.add("ring-2", "ring-emerald-500", "scale-110");
+        } else {
+          btn.classList.remove("ring-2", "ring-emerald-500", "scale-110");
+        }
+      });
+    }
+
+    // =========================================================================
+    // CATEGORY FILTERING (SHOP ALL, MALE, FEMALE)
+    // =========================================================================
+    function setCategory(cat) {
+      currentCategory = cat;
+
+      ["all", "male", "female"].forEach(key => {
+        const navBtn = document.getElementById(`nav-cat-${key}`);
+        const mobBtn = document.getElementById(`mob-cat-${key}`);
+        const filterBtn = document.getElementById(`filter-btn-${key}`);
+
+        [navBtn, mobBtn, filterBtn].forEach(el => {
+          if (!el) return;
+          if (key === cat) {
+            el.classList.add("t-accent-btn");
+            el.classList.remove("t-bg-surface", "t-text-secondary", "border", "t-border");
+          } else {
+            el.classList.remove("t-accent-btn");
+            el.classList.add("t-text-secondary");
+            if (el !== navBtn) {
+              el.classList.add("t-bg-surface", "border", "t-border");
+            }
+          }
+        });
+      });
+
+      const subtitle = document.getElementById("catalog-subtitle");
+      if (cat === "all") {
+        subtitle.innerHTML = 'Showing <strong>Shop All</strong> (9 pieces) — pick <strong>YOUR</strong> colour &amp; size.';
+      } else if (cat === "male") {
+        subtitle.innerHTML = 'Showing <strong>Male</strong> collection (7 pieces).';
+      } else {
+        subtitle.innerHTML = 'Showing <strong>Female</strong> collection (9 pieces).';
+      }
+
+      renderProducts();
+    }
+
+    function getActiveProductDisplay(product) {
+      if (product.colorMode === "tee-plus-star") {
+        const teeIdx = selectedVariants[product.id] || 0;
+        const tee = product.teeColors[teeIdx] || product.teeColors[0];
+        const starIdx = selectedStarIdx[product.id] || 0;
+        const star = tee.stars[starIdx] || tee.stars[0];
+        return {
+          image: star.image,
+          label: `${tee.name} Tee / ${star.label}`,
+          tee,
+          star
+        };
+      }
+      const activeVariantIdx = selectedVariants[product.id] || 0;
+      const activeVariant = product.variants[activeVariantIdx] || product.variants[0];
+      return {
+        image: activeVariant.image,
+        label: activeVariant.name,
+        variant: activeVariant
+      };
+    }
+
+    // =========================================================================
+    // RENDER PRODUCT CARDS (COMPACT FOR 2-PER-ROW ON MOBILE, SPACIOUS ON DESKTOP)
+    // =========================================================================
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const filtered = PRODUCTS.filter(p => {
+        if (currentCategory === "male") return p.male;
+        if (currentCategory === "female") return p.female;
+        return true;
+      });
+
+      grid.innerHTML = filtered.map(product => {
+        const display = getActiveProductDisplay(product);
+        const activeVariantIdx = selectedVariants[product.id] || 0;
+        const activeStar = selectedStarIdx[product.id] || 0;
+        const activeSize = selectedSizes[product.id] || "M";
+        const customText = customColorNotes[product.id] || "";
+
+        let colorControlHTML = "";
+        if (product.colorMode === "custom-only") {
+          colorControlHTML = `
+            <div class="space-y-1.5">
+              <span class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider t-text-muted">
+                Request YOUR colour
+              </span>
+              <input
+                type="text"
+                value="${escapeHtml(customText)}"
+                oninput="updateCustomColor(${product.id}, this.value)"
+                placeholder="${product.customPlaceholder}"
+                class="w-full px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg sm:rounded-xl t-bg-surface border t-border text-[11px] sm:text-xs focus:outline-none"
+              />
+            </div>
+          `;
+        } else if (product.colorMode === "swatches") {
+          colorControlHTML = `
+            <div class="space-y-1">
+              <span class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider t-text-muted truncate">
+                Colour: <strong class="t-text-primary">${display.label}</strong>
+              </span>
+              <div class="flex items-center gap-2.5 pt-0.5">
+                ${product.variants.map((v, idx) => `
+                  <button
+                    type="button"
+                    onclick="selectVariant(${product.id}, ${idx})"
+                    aria-label="Select ${v.name}"
+                    title="${v.name}"
+                    style="background-color: ${v.hex};"
+                    class="swatch-btn border border-zinc-400 ${idx === activeVariantIdx ? 'active' : ''}"
+                  ></button>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        } else if (product.colorMode === "tee-plus-star") {
+          const activeTee = display.tee;
+          colorControlHTML = `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider t-text-muted">
+                  Tee: <strong class="t-text-primary">${activeTee.name}</strong>
+                </span>
+                <div class="flex items-center gap-2">
+                  ${product.teeColors.map((t, idx) => `
+                    <button
+                      type="button"
+                      onclick="selectTeeColor(${product.id}, ${idx})"
+                      aria-label="Select ${t.name} Tee"
+                      title="${t.name} Tee"
+                      style="background-color: ${t.hex};"
+                      class="swatch-btn border border-zinc-400 ${idx === activeVariantIdx ? 'active' : ''}"
+                    ></button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-1">
+                ${activeTee.stars.map((s, sIdx) => `
+                  <button
+                    type="button"
+                    onclick="selectStarColor(${product.id}, ${sIdx})"
+                    class="star-pill px-1.5 py-1 sm:px-2 sm:py-1.5 rounded-md sm:rounded-lg text-[10px] sm:text-[11px] font-bold flex items-center justify-center gap-1 ${sIdx === activeStar ? 'active' : ''}"
+                  >
+                    <span class="w-2 h-2 rounded-full border border-zinc-400 shrink-0" style="background-color: ${s.hex};"></span>
+                    <span class="truncate">${s.label}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        } else if (product.colorMode === "single") {
+          colorControlHTML = `
+            <div class="flex items-center gap-2">
+              <span
+                style="background-color: ${display.variant.hex};"
+                class="swatch-btn active border border-zinc-400 cursor-default shrink-0"
+                title="${display.label}"
+              ></span>
+              <span class="text-[10px] sm:text-[11px] font-bold t-text-secondary leading-tight">${product.colorNote}</span>
+            </div>
+          `;
+        } else if (product.colorMode === "black-plus-request") {
+          colorControlHTML = `
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  style="background-color: #111111;"
+                  class="swatch-btn active border border-zinc-400 shrink-0"
+                  title="Black"
+                ></button>
+                <span class="text-[10px] sm:text-[11px] font-bold t-text-secondary leading-tight truncate">
+                  Black / Custom
+                </span>
+              </div>
+              <input
+                type="text"
+                value="${escapeHtml(customText)}"
+                oninput="updateCustomColor(${product.id}, this.value)"
+                placeholder="${product.customPlaceholder}"
+                class="w-full px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg sm:rounded-xl t-bg-surface border t-border text-[11px] sm:text-xs focus:outline-none"
+              />
+            </div>
+          `;
+        }
+
+        const sizePillsHTML = SIZES.map(sz => `
+          <button
+            type="button"
+            onclick="selectSize(${product.id}, '${sz}')"
+            class="size-pill py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[10px] sm:text-[11px] font-semibold text-center transition-all ${sz === activeSize ? 'active' : ''}"
+          >
+            ${sz}
+          </button>
+        `).join("");
+
+        return `
+          <article class="rounded-2xl sm:rounded-3xl t-bg-card border t-border overflow-hidden flex flex-col justify-between t-card-shadow group">
+            <div>
+              <!-- Image Staging Frame -->
+              <div class="relative aspect-square sm:aspect-[4/5] product-img-frame overflow-hidden flex items-center justify-center p-2.5 sm:p-4">
+                <img
+                  src="${display.image}"
+                  alt="${product.name} - ${display.label}"
+                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/500x600/FFFFFF/0A0A0A?text=${encodeURIComponent(product.name)}'"
+                />
+                <!-- Top Badges -->
+                <div class="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 flex items-center justify-between gap-1 pointer-events-none">
+                  <span class="px-2 py-0.5 rounded-full bg-black/85 text-white text-[9px] sm:text-[10px] font-extrabold tracking-widest uppercase">
+                    #${product.number}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full ${product.badge === 'LIMITED' ? 'bg-red-600 text-white' : 'bg-zinc-900/90 text-white'} text-[9px] sm:text-[10px] font-extrabold tracking-wider uppercase truncate max-w-[72%]">
+                    ${product.badge}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Card Details -->
+              <div class="p-3 sm:p-5 space-y-2.5 sm:space-y-4">
+                <div>
+                  <h3 class="font-display font-bold text-xs sm:text-base leading-snug line-clamp-2 min-h-[2rem] sm:min-h-0">${product.name}</h3>
+                  <p class="text-sm sm:text-lg font-extrabold mt-0.5 sm:mt-1">R${product.price.toFixed(2)}</p>
+                </div>
+
+                <!-- Color Choices -->
+                ${colorControlHTML}
+
+                <!-- Size Choices (XS - XXL) -->
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider t-text-muted">
+                      Size: <strong class="t-text-primary">${activeSize}</strong>
+                    </span>
+                  </div>
+                  <div class="grid grid-cols-3 sm:grid-cols-6 gap-1 sm:gap-1.5">
+                    ${sizePillsHTML}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Add to Cart CTA -->
+            <div class="px-3 pb-3 sm:px-5 sm:pb-5 pt-1">
+              <button
+                type="button"
+                onclick="addToCart(${product.id})"
+                class="w-full py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-full t-accent-btn text-[11px] sm:text-xs font-extrabold tracking-wider sm:tracking-widest uppercase shadow-sm active:scale-95 flex items-center justify-center gap-1.5"
+              >
+                <span>Add to Cart</span>
+                <span>+</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // PRODUCT INTERACTION HANDLERS
+    // =========================================================================
+    function selectVariant(productId, variantIdx) {
+      selectedVariants[productId] = variantIdx;
+      renderProducts();
+    }
+
+    function selectTeeColor(productId, teeIdx) {
+      selectedVariants[productId] = teeIdx;
+      renderProducts();
+    }
+
+    function selectStarColor(productId, starIdx) {
+      selectedStarIdx[productId] = starIdx;
+      renderProducts();
+    }
+
+    function selectSize(productId, size) {
+      selectedSizes[productId] = size;
+      renderProducts();
+    }
+
+    function updateCustomColor(productId, val) {
+      customColorNotes[productId] = val;
+    }
+
+    // =========================================================================
+    // CART MANAGEMENT ("REVIEW PAREL CART")
+    // =========================================================================
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const display = getActiveProductDisplay(product);
+      const size = selectedSizes[productId] || "M";
+      const customNote = (customColorNotes[productId] || "").trim();
+
+      let colorLabel = display.label;
+      if (product.colorMode === "custom-only") {
+        colorLabel = customNote ? `Custom: ${customNote}` : "Black (or Custom)";
+      } else if (product.colorMode === "black-plus-request" && customNote) {
+        colorLabel = `Black + ${customNote}`;
+      }
+
+      const cartKey = `${product.id}__${colorLabel}__${size}`;
+      const existing = cart.find(item => item.key === cartKey);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: cartKey,
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: display.image,
+          color: colorLabel,
+          size: size,
+          qty: 1
+        });
+      }
+
+      saveCart();
+      updateCartUI();
+      showToast(`Added ${product.name} (${size}) to cart.`);
+    }
+
+    function changeCartQty(key, delta) {
+      const idx = cart.findIndex(i => i.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeCartItem(key) {
+      cart = cart.filter(i => i.key !== key);
+      saveCart();
+      updateCartUI();
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem("parel_cart", JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+      const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      document.getElementById("header-cart-count").textContent = totalCount;
+      document.getElementById("banner-cart-count").textContent = totalCount;
+      document.getElementById("drawer-item-pill").textContent = `${totalCount} ${totalCount === 1 ? "item" : "items"}`;
+      document.getElementById("cart-subtotal").textContent = `R${subtotal.toFixed(2)}`;
+
+      const checkoutBtn = document.getElementById("whatsapp-checkout-btn");
+      checkoutBtn.disabled = cart.length === 0;
+
+      const container = document.getElementById("cart-items-container");
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4 space-y-4">
+            <div class="w-14 h-14 rounded-full t-bg-surface border t-border flex items-center justify-center font-display font-extrabold text-lg">
+              P
+            </div>
+            <div>
+              <h4 class="font-display font-extrabold text-base sm:text-lg">YOUR PAREL Cart is Empty</h4>
+              <p class="text-xs t-text-secondary mt-1 max-w-xs mx-auto leading-relaxed">
+                Add pieces from the collection to send <strong>YOUR</strong> order on WhatsApp.
+              </p>
+            </div>
+            <button
+              onclick="toggleCartDrawer(false)"
+              class="px-6 py-3 rounded-full t-accent-btn text-xs font-extrabold uppercase tracking-widest"
+            >
+              Browse Collection
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="p-3 rounded-2xl t-bg-surface border t-border flex gap-3 items-center">
+          <div class="w-14 h-18 rounded-xl bg-white border t-border p-1.5 shrink-0 flex items-center justify-center">
+            <img
+              src="${item.image}"
+              alt="${item.name}"
+              class="w-full h-full object-contain"
+              onerror="this.src='https://placehold.co/100x120/FFFFFF/000000?text=PAREL'"
+            />
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-bold text-xs sm:text-sm leading-snug truncate">${item.name}</h4>
+              <button
+                onclick="removeCartItem('${escapeQuotes(item.key)}')"
+                aria-label="Remove item"
+                class="text-xs t-text-muted hover:text-red-500 font-bold px-1"
+              >✕</button>
+            </div>
+            <p class="text-[11px] t-text-secondary mt-0.5 truncate">${item.color} • Size ${item.size}</p>
+
+            <div class="flex items-center justify-between mt-2">
+              <div class="inline-flex items-center rounded-full t-bg-card border t-border">
+                <button
+                  onclick="changeCartQty('${escapeQuotes(item.key)}', -1)"
+                  class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center text-xs font-extrabold hover:opacity-70"
+                >−</button>
+                <span class="px-2 text-xs font-extrabold">${item.qty}</span>
+                <button
+                  onclick="changeCartQty('${escapeQuotes(item.key)}', 1)"
+                  class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center text-xs font-extrabold hover:opacity-70"
+                >+</button>
+              </div>
+              <span class="text-xs sm:text-sm font-extrabold">R${(item.price * item.qty).toFixed(2)}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById("cart-drawer");
+      const backdrop = document.getElementById("cart-backdrop");
+      if (open) {
+        backdrop.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        backdrop.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    // =========================================================================
+    // CONCISE WHATSAPP CHECKOUT (083 360 0965 -> 27833600965)
+    // =========================================================================
+    function buildOrderText() {
+      const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const namePrefix = currentUser ? `Name: ${currentUser.name}\n` : "";
+
+      const lines = cart.map(item =>
+        `- ${item.name} (${item.color}, ${item.size}) x${item.qty} — R${(item.price * item.qty).toFixed(2)}`
+      ).join("\n");
+
+      return (
+        `Hi PAREL, I'd like to order:\n` +
+        `${namePrefix}` +
+        `${lines}\n` +
+        `Total: R${subtotal.toFixed(2)}\n` +
+        `Delivery City/Address: `
+      );
+    }
+
+    function checkoutViaWhatsApp() {
+      if (cart.length === 0) return;
+      const text = encodeURIComponent(buildOrderText());
+      const waUrl = `https://wa.me/27833600965?text=${text}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      showToast("Opening WhatsApp with your order.");
+    }
+
+    function copyOrderSummary() {
+      if (cart.length === 0) {
+        showToast("Your cart is empty.");
+        return;
+      }
+      const text = buildOrderText();
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Order summary copied.");
+      } catch (e) {
+        showToast("WhatsApp: 083 360 0965");
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // =========================================================================
+    // LOG IN & SIGN UP ("YOU ARE PART OF THE PAREL FAMILY")
+    // =========================================================================
+    function openAuthModal() {
+      const modal = document.getElementById("auth-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      syncAuthModalView();
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById("auth-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      const loginTab = document.getElementById("tab-login");
+      const signupTab = document.getElementById("tab-signup");
+      const nameGroup = document.getElementById("signup-name-group");
+      const nameInput = document.getElementById("auth-name-input");
+      const submitBtn = document.getElementById("auth-submit-btn");
+
+      if (mode === "signup") {
+        signupTab.classList.add("t-accent-btn");
+        signupTab.classList.remove("t-text-secondary");
+        loginTab.classList.remove("t-accent-btn");
+        loginTab.classList.add("t-text-secondary");
+        nameGroup.classList.remove("hidden");
+        nameInput.required = true;
+        submitBtn.textContent = "Join the PAREL Family →";
+      } else {
+        loginTab.classList.add("t-accent-btn");
+        loginTab.classList.remove("t-text-secondary");
+        signupTab.classList.remove("t-accent-btn");
+        signupTab.classList.add("t-text-secondary");
+        nameGroup.classList.add("hidden");
+        nameInput.required = false;
+        submitBtn.textContent = "Enter YOUR PAREL Account →";
+      }
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById("auth-email-input").value.trim();
+      const rawName = document.getElementById("auth-name-input").value.trim();
+      const derivedName = rawName || email.split("@")[0].replace(/[._-]/g, " ");
+      const formattedName = derivedName.charAt(0).toUpperCase() + derivedName.slice(1);
+
+      currentUser = { name: formattedName, email };
+      try {
+        localStorage.setItem("parel_user", JSON.stringify(currentUser));
+      } catch (err) {}
+
+      syncAuthHeader();
+      closeAuthModal();
+      showToast(`Welcome ${currentUser.name} — YOU ARE PART OF THE PAREL FAMILY.`);
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      try {
+        localStorage.removeItem("parel_user");
+      } catch (e) {}
+      syncAuthHeader();
+      syncAuthModalView();
+      showToast("Signed out.");
+    }
+
+    function syncAuthHeader() {
+      const label = document.getElementById("account-btn-label");
+      if (currentUser) {
+        label.textContent = `Hi, ${currentUser.name}`;
+      } else {
+        label.textContent = "Log In";
+      }
+    }
+
+    function syncAuthModalView() {
+      const loggedInView = document.getElementById("auth-logged-in-view");
+      const formView = document.getElementById("auth-form-view");
+      if (currentUser) {
+        loggedInView.classList.remove("hidden");
+        formView.classList.add("hidden");
+        document.getElementById("logged-in-name").textContent = currentUser.name;
+        document.getElementById("logged-in-email").textContent = currentUser.email;
+      } else {
+        loggedInView.classList.add("hidden");
+        formView.classList.remove("hidden");
+      }
+    }
+
+    // =========================================================================
+    // TOAST HELPER & ESCAPING
+    // =========================================================================
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      const text = document.getElementById("toast-message");
+      text.textContent = msg;
+
+      box.classList.remove("translate-y-24", "opacity-0", "pointer-events-none");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("translate-y-24", "opacity-0", "pointer-events-none");
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeQuotes(str) {
+      return String(str).replace(/'/g, "\\'");
+    }
+
+    // =========================================================================
+    // BOOTSTRAP ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const savedTheme = localStorage.getItem("parel_theme") || "white";
+        setTheme(savedTheme);
+
+        const savedCart = JSON.parse(localStorage.getItem("parel_cart") || "[]");
+        if (Array.isArray(savedCart)) cart = savedCart;
+
+        const savedUser = JSON.parse(localStorage.getItem("parel_user") || "null");
+        if (savedUser) currentUser = savedUser;
+      } catch (e) {
+        setTheme("white");
+      }
+
+      syncAuthHeader();
+      renderProducts();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
